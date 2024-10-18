@@ -1,0 +1,39 @@
+# Attribute specification for the broadband plan survey.
+#
+# coding: dummy  -> one column per level after the first (the first level is the base)
+# coding: linear -> one numeric column, (level - first level) / unit
+# preference     -> which end of the level list respondents unambiguously prefer;
+#                   attributes that have one take part in the dominance check
+attributes:
+  - name: speed
+    levels: ["300 Mbps", "1 Gbps", "2 Gbps"]
+    coding: dummy
+    preference: increasing
+  - name: price
+    levels: [45, 60, 75, 90]
+    coding: linear
+    unit: 10
+    format: "${:g}"
+    preference: decreasing
+  - name: contract
+    levels: ["none", "12 months", "24 months"]
+    coding: dummy
+  - name: router
+    levels: ["included", "rented $10/month"]
+    coding: dummy
+    preference: decreasing
+  - name: installation
+    levels: ["$0", "$99"]
+    coding: dummy
+    preference: decreasing
+
+# Prior part-worths for the D-error. They are a planning guess, not the data-generating truth.
+prior:
+  "speed[1 Gbps]": 0.7
+  "speed[2 Gbps]": 1.1
+  "price": -0.7
+  "contract[12 months]": -0.3
+  "contract[24 months]": -0.8
+  "router[rented $10/month]": -0.6
+  "installation[$99]": -0.7
+  "none": -0.5

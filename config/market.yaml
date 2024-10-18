@@ -1,0 +1,20 @@
+# Competing plans for the share-of-preference simulator. "none" is always added.
+plans:
+  - name: Gigabit
+    speed: "1 Gbps"
+    price: 75
+    contract: "12 months"
+    router: "included"
+    installation: "$0"
+  - name: Essential
+    speed: "300 Mbps"
+    price: 45
+    contract: "none"
+    router: "rented $10/month"
+    installation: "$0"
+  - name: Ultra
+    speed: "2 Gbps"
+    price: 90
+    contract: "24 months"
+    router: "included"
+    installation: "$99"
